@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>王瑀琦 | 国际当代艺术家</title>
+    <!-- 引入 Font Awesome 6 (免费图标库，极简高级) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FCFCFA;
+            color: #2A2A28;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-links, .btn, .section-title, .hero-subtitle {
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            font-weight: 450;
+            color: #3E3E3A;
+            border-bottom: 1px solid #E4E1DB;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 导航栏 高级留白, 简约 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: rgba(252, 252, 250, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 480;
+            letter-spacing: -0.02em;
+            color: #2A2A28;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .logo:hover {
+            opacity: 0.7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3E3E3A;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            font-weight: 430;
+        }
+
+        .nav-links a:hover {
+            color: #8B7F6E;
+        }
+
+        /* 按钮 */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: transparent;
+            border: 1px solid #CBC6BC;
+            color: #3E3E3A;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+        .btn:hover {
+            background: #2A2A28;
+            border-color: #2A2A28;
+            color: #FCFCFA;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Hero 首屏 */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 3rem 0 5rem;
+        }
+        .hero-content {
+            max-width: 780px;
+        }
+        .hero-main-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.2rem;
+            color: #1E1E1C;
+        }
+        /* 艺术Slogan：自然换行，指定第二行内容 */
+        .hero-slogan {
+            font-size: 1.4rem;
+            color: #6F6B64;
+            margin-bottom: 1.2rem;
+            font-weight: 380;
+            border-left: 2px solid #CBC6BC;
+            padding-left: 1rem;
+            white-space: normal;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+        .hero-bio {
+            font-size: 1rem;
+            color: #5A5852;
+            max-width: 640px;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        /* 响应式：移动端字体缩小 */
+        @media (max-width: 680px) {
+            .hero-slogan {
+                font-size: 1.1rem;
+                padding-left: 0.8rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-slogan {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* 区块通用样式 */
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #EFECE7;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* 关于长传记 精致排版 */
+        .bio-long {
+            margin-bottom: 2rem;
+            color: #3B3B37;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        .short-bio-card {
+            background: #F7F6F3;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border-left: 3px solid #CBC6BC;
+            font-style: normal;
+            font-size: 0.95rem;
+            color: #4D4B45;
+        }
+        .artist-statement {
+            margin-top: 2rem;
+            padding: 1.8rem 0 0.5rem;
+            border-top: 1px solid #E4E1DB;
+        }
+        .statement-text {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #4F4D47;
+            font-weight: 380;
+        }
+
+        /* 作品集卡片网格 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .work-card {
+            background: #FFFFFF;
+            padding: 1.8rem 1.5rem;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid #EFECE7;
+        }
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.05);
+            border-color: #D8D2C8;
+        }
+        .work-icon {
+            font-size: 2.2rem;
+            color: #A39B8F;
+            margin-bottom: 1.2rem;
+        }
+        .work-title {
+            font-size: 1.3rem;
+            font-weight: 460;
+            margin-bottom: 0.75rem;
+            color: #2E2E2A;
+        }
+        .work-desc {
+            font-size: 0.9rem;
+            color: #6E6B63;
+            line-height: 1.4;
+        }
+
+        /* 履历简约列表 */
+        .cv-block {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .cv-label {
+            font-weight: 480;
+            color: #2A2A28;
+        }
+        .cv-content p {
+            margin-bottom: 0.5rem;
+            color: #595652;
+        }
+        @media (max-width: 700px) {
+            .cv-block {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .cv-label {
+                margin-bottom: 0.3rem;
+            }
+        }
+
+        /* 展览卡片可点击样式 */
+        .exh-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .exh-card {
+            flex: 1;
+            min-width: 230px;
+            background: #F9F8F5;
+            padding: 1.6rem;
+            transition: all 0.25s;
+            border-bottom: 1px solid #E4E1DB;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .exh-card:hover {
+            background: #F2EFEA;
+            transform: translateY(-3px);
+        }
+        .exh-card h4 {
+            font-weight: 480;
+            margin-bottom: 0.6rem;
+        }
+        .exh-card p {
+            color: #6C6962;
+            font-size: 0.85rem;
+        }
+
+        /* 新闻条目可点击 */
+        .news-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #EFECE7;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .news-item:hover {
+            background: #F9F8F5;
+            padding-left: 0.5rem;
+        }
+        .news-year {
+            font-weight: 450;
+            color: #908C83;
+            width: 90px;
+        }
+        .news-desc {
+            flex: 1;
+            color: #4A4842;
+        }
+
+        /* 联系板块 */
+        .contact-info {
+            background: #F9F8F5;
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+        .contact-row {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .contact-row i {
+            width: 28px;
+            color: #A39B8F;
+        }
+
+        footer {
+            padding: 3rem 0 2.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8E8B84;
+            border-top: 1px solid #EFECE7;
+        }
+
+        /* 淡入动画 & 滚动效果 */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1), transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+            .hero {
+                min-height: 70vh;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-slogan {
+                border-left: none;
+                padding-left: 0;
+                text-align: center;
+            }
+        }
+
+        /* 悬停光影细节，简约 */
+        a, .btn, .exh-card, .news-item {
+            cursor: pointer;
+        }
+        ::selection {
+            background: #DCD6CC;
+            color: #2A2A28;
+        }
+
+        /* 模态框样式（极简高级） */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(30,30,28,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease, visibility 0s linear 0s;
+        }
+        .modal-container {
+            background: #FCFCFA;
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+            border-radius: 0px;
+            transform: scale(0.96);
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .active .modal-container {
+            transform: scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #6F6B64;
+            transition: color 0.2s;
+        }
+        .modal-close:hover {
+            color: #2A2A28;
+        }
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 480;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+            color: #2C2C28;
+            border-left: 3px solid #CBC6BC;
+            padding-left: 0.8rem;
+        }
+        .modal-content {
+            color: #4B4943;
+            line-height: 1.65;
+            font-size: 0.95rem;
+        }
+        .modal-content p {
+            margin-bottom: 1rem;
+        }
+        .modal-content a {
+            color: #7F6E5D;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        @media (max-width: 550px) {
+            .modal-container {
+                padding: 1.5rem;
+            }
+            .modal-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">WANG YUQI</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#cv">CV</a></li>
+            <li><a href="#exhibitions">Exhibitions</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- HOME 首屏：主标题增加中文“王瑀琦” -->
+    <section id="home" class="hero fade-up">
+        <div class="container hero-content">
+            <h1 class="hero-main-title">WANG YUQI 王瑀琦<br>CONTEMPORARY ARTIST</h1>
+            <!-- 艺术Slogan：按要求换行，第二句独立成行 -->
+            <div class="hero-slogan">以世界为画布，以步履为笔触，<br>在跨洲语境中，重塑当代艺术的无界表达。</div>
+            <div class="hero-bio">毕业于纽约视觉艺术大学，深耕当代艺术创作与跨界表达，足迹横跨美洲、西亚、欧洲二十余座艺术核心城市，以百场国际展览，构筑属于东方视角的全球化艺术语言。</div>
+            <div class="btn-group">
+                <a href="#works" class="btn">浏览作品</a>
+                <a href="#cv" class="btn">艺术履历</a>
+                <a href="#contact" class="btn">预约合作</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT 关于我 -->
+    <section id="about" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">ABOUT WANG YUQI｜关于王瑀琦</h2>
+            <div class="bio-long">
+                王瑀琦，新锐国际当代艺术家，深耕当代视觉艺术、跨界装置与观念艺术创作，拥有顶尖国际化艺术教育背景，毕业于纽约视觉艺术大学（SVA）。作为全球公认的顶尖艺术学府，纽约视觉艺术大学以先锋的艺术理念、自由的创作氛围、跨界的艺术教学体系享誉国际，为王瑀琦奠定了扎实的当代艺术理论功底、多元的创作技法与全球化的艺术审美视野。在校期间，她打破传统艺术边界，深耕视觉叙事、空间艺术、跨文化艺术融合等多元领域，挣脱固有艺术范式的束缚，形成了独属于自己的、兼具东方意蕴与西方先锋质感的艺术创作体系。<br><br>
+                自专业深造结业以来，王瑀琦持续深耕国际艺术赛道，长期游走于美洲、西亚、欧洲三大艺术核心区域，深耕全球艺术语境，汲取不同地域的人文肌理、历史底蕴、自然肌理与当代都市思潮，让多元文明的碰撞成为创作的核心内核。多年来，她的艺术足迹遍布20余座国际艺术核心城市，持续开展个人艺术展、联合艺术展、国际艺术驻地项目与艺术沙龙，完成了一场跨越洲际的艺术漫游与创作迭代。<br><br>
+                从美洲自由先锋的当代艺术氛围，到西亚厚重神秘的人文积淀，再到欧洲古典艺术底蕴与现代先锋美学的共生碰撞，不同地域的文明特质、生活肌理、审美逻辑，不断解构并重塑着王瑀琦的艺术表达。她的创作跳出单一地域、单一文化、单一维度的桎梏，不再局限于传统艺术的具象表达，而是以观念为核、以视觉为形、以情绪为魂，聚焦文明共生、时空解构、自我与世界的对话、传统与先锋的碰撞四大核心创作主题。<br><br>
+                在多年的国际展览与创作实践中，王瑀琦始终坚持“艺术无边界”的创作理念，将东方细腻内敛的审美意境，与西方自由奔放的先锋艺术手法深度融合，通过丰富的视觉语言、多元的创作媒介、极具张力的画面表达，传递当代青年艺术家对时代、文明、自我与世界的深度思考。其作品兼具视觉冲击力与思想深度，既有国际化的先锋艺术质感，又饱含独属于东方的细腻哲思，在众多国际艺术展览中脱颖而出，收获全球艺术藏家、艺术机构、业界评论家的高度认可与持续关注。<br><br>
+                时至今日，王瑀琦依旧保持持续创作、持续漫游、持续探索的艺术状态，以步履丈量世界，以艺术联结文明，在全球化的艺术浪潮中，坚守独立创作态度，持续输出极具辨识度的当代艺术作品，构建属于自己的全球化艺术宇宙。
+            </div>
+
+            <div class="short-bio-card">
+                <i class="fas fa-palette" style="margin-right: 8px; color:#9A9286"></i> 
+                <strong>艺术家短简介</strong><br>
+                王瑀琦，国际当代艺术家，毕业于纽约视觉艺术大学，长期游走美洲、西亚、欧洲，于全球20余座城市举办艺术展。创作聚焦跨文化共生与时空解构，融东方意蕴与西方先锋美学，以无界艺术语言，诠释当代艺术的多元可能。
+            </div>
+
+            <div class="artist-statement">
+                <h3 style="font-weight: 460; margin-bottom: 1rem; font-size: 1.4rem;">ARTIST STATEMENT｜核心理念</h3>
+                <div class="statement-text">
+                    艺术是跨越时空的对话，是打破边界的共鸣。我始终相信，真正的当代艺术，从不拘泥于技法与媒介，而是源于行走的视野、多元的感知与真诚的表达。<br><br>
+                    行走于世界不同文明语境之中，我捕捉地域肌理、人文温度与时代情绪，将文明的碰撞、时空的交错、自我的思辨，转化为可视化的艺术语言。我试图在古典与先锋、东方与西方、静态与动态之间寻找平衡，以温柔且锐利的创作，记录时代质感，传递多元包容的艺术态度，让艺术成为联结世界、治愈人心、解构自我的永恒载体。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKS 作品集 -->
+    <section id="works" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">ART WORKS｜艺术作品</h2>
+            <p style="margin-bottom: 2rem; color:#6F6B64; max-width: 720px;">每一幅作品，都是一场时空的独白。以多元媒介承载先锋思想，以视觉艺术诠释跨域共生，汇聚历年国际展览核心创作、系列主题作品与先锋实验创作，呈现完整的艺术创作脉络。</p>
+            <div class="works-grid">
+                <div class="work-card"><div class="work-icon"><i class="fas fa-globe-americas"></i></div><div class="work-title">01. 当代视觉系列</div><div class="work-desc">解构时空，重塑视觉边界｜油画、数字综合、空间光影实验</div></div>
+                <div class="work-card"><div class="work-icon"><i class="fas fa-hand-peace"></i></div><div class="work-title">02. 跨文化实验系列</div><div class="work-desc">文明碰撞，共生艺术力量｜装置、行为记录、混合媒介</div></div>
+                <div class="work-card"><div class="work-icon"><i class="fas fa-city"></i></div><div class="work-title">03. 国际展览精选系列</div><div class="work-desc">漫游世界，定格艺术瞬间｜驻地创作、影像文献</div></div>
+                <div class="work-card"><div class="work-icon"><i class="fas fa-brain"></i></div><div class="work-title">04. 先锋观念创作系列</div><div class="work-desc">思辨时代，传递艺术态度｜观念文本与交互装置</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV 艺术履历 -->
+    <section id="cv" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">ART CV｜艺术履历</h2>
+            <div class="cv-block"><div class="cv-label">教育背景 EDUCATION</div><div class="cv-content"><p>纽约视觉艺术大学 SVA｜当代艺术创作 专业深造<br>深耕当代视觉艺术、跨媒介创作、国际艺术理论，构建全球化先锋艺术认知体系。</p></div></div>
+            <div class="cv-block"><div class="cv-label">展览履历 EXHIBITIONS</div><div class="cv-content"><p>深耕国际艺术展览体系，长期活跃于美洲、西亚、欧洲艺术核心圈层，累计在全球20余座主流艺术城市举办个人专场艺术展、双人联展、国际艺术群展及驻地艺术项目。<br>展览覆盖多元国际艺术场景，贯通欧美先锋艺术阵地与西亚人文艺术圈层，作品多次亮相国际公共艺术展、当代艺术沙龙、青年艺术家扶持项目，持续在国际艺术舞台输出东方当代艺术力量。</p></div></div>
+            <div class="cv-block"><div class="cv-label">创作领域 PRACTICE</div><div class="cv-content"><p>当代视觉艺术、跨媒介实验创作、观念艺术、空间装置艺术、跨文化艺术创作研究</p></div></div>
+            <div class="cv-block"><div class="cv-label">艺术方向 FOCUS</div><div class="cv-content"><p>文明共生｜时空解构｜自我思辨｜时代叙事｜无界美学</p></div></div>
+        </div>
+    </section>
+
+    <!-- EXHIBITIONS 展览动态 (支持点击详情) -->
+    <section id="exhibitions" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">EXHIBITION NEWS｜展览动态</h2>
+            <p style="margin-bottom: 1rem; color:#6F6B64;">步履不停，创作不止。点击每场展览获取完整介绍。</p>
+            <div class="exh-grid">
+                <div class="exh-card" data-exh="miami">
+                    <h4>2026 春 · 迈阿密</h4>
+                    <p>「无界共生」王瑀琦个人艺术项目 / 迈阿密当代艺术周特邀单元</p>
+                    <span style="font-size:0.75rem; color:#B0A99D;">April 2026</span>
+                </div>
+                <div class="exh-card" data-exh="venice">
+                    <h4>2025 威尼斯</h4>
+                    <p>威尼斯艺术双年展平行展 · 跨文明漫游 / 联合意大利策展团队</p>
+                    <span style="font-size:0.75rem; color:#B0A99D;">Sep 2025</span>
+                </div>
+                <div class="exh-card" data-exh="istanbul">
+                    <h4>2025 伊斯坦布尔</h4>
+                    <p>「海峡·回响」驻地创作与双个展，Tophane艺术空间</p>
+                    <span style="font-size:0.75rem; color:#B0A99D;">Nov 2025</span>
+                </div>
+                <div class="exh-card" data-exh="nyc">
+                    <h4>2024 纽约</h4>
+                    <p>SVA 校友邀请展「边界游荡者」，切尔西画廊区</p>
+                    <span style="font-size:0.75rem; color:#B0A99D;">Dec 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS & HONORS 艺术访谈 + 荣誉 (点击每条可进入详细介绍) -->
+    <section id="news" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">NEWS & HONORS｜艺术访谈 · 行业认可</h2>
+            <p style="margin-bottom: 1.5rem; color:#6F6B64;">点击每条访谈或荣誉，阅览完整报道与授奖词。</p>
+            <div>
+                <div class="news-item" data-news="artnet"><span class="news-year">2026</span><span class="news-desc">《Artnet》专题报道: 跨洲游牧者 — 王瑀琦的共生美学</span></div>
+                <div class="news-item" data-news="award"><span class="news-year">2025</span><span class="news-desc">荣获 “Art&Cognition 国际青年艺术家提名奖”</span></div>
+                <div class="news-item" data-news="biennale"><span class="news-year">2025</span><span class="news-desc">作品入选第60届威尼斯双年展官方平行展文献集</span></div>
+                <div class="news-item" data-news="wallpaper"><span class="news-year">2024</span><span class="news-desc">《Wallpaper*》中文版 “值得关注的十位新锐艺术家”</span></div>
+                <div class="news-item" data-news="flux"><span class="news-year">2024</span><span class="news-desc">纽约FLUX艺术周特邀讲座 “东方视觉·无界路径”</span></div>
+                <div class="news-item" data-news="collection"><span class="news-year">2023</span><span class="news-desc">装置作品《洲际褶皱》被迈阿密私人艺术基金会收藏</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT 联系合作 -->
+    <section id="contact" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">CONTACT｜艺术合作 · 展览邀约 · 作品收藏</h2>
+            <p style="margin-bottom: 1rem;">艺术无界，共赴新生。诚邀国际艺术展览、机构合作、作品收藏、艺术跨界联名、艺术驻地等多元合作。</p>
+            <div class="contact-info">
+                <h4 style="font-weight: 450; margin-bottom: 1rem;">合作方向</h4>
+                <p>国际展览邀约｜艺术作品收藏｜品牌艺术跨界合作｜艺术驻地项目｜艺术沙龙讲座｜艺术创作定制</p>
+                <div style="margin: 2rem 0 1rem 0;">
+                    <div class="contact-row"><i class="far fa-envelope"></i> 邮箱：studio@wangyuqi.art</div>
+                    <div class="contact-row"><i class="fab fa-instagram"></i> Instagram：@wangyuqi_art</div>
+                    <div class="contact-row"><i class="fas fa-map-marker-alt"></i> 工作室：纽约 · 伊斯坦布尔 · 上海 (预约访问)</div>
+                </div>
+                <div style="border-top:1px solid #E4E1DB; padding-top:1rem; margin-top:0.5rem; font-size:0.85rem;">
+                    <i class="fas fa-handshake"></i> 合作咨询入口: 请致信官方邮箱或通过官网表格（专用链接），24h内回复。
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div>WANG YUQI CONTEMPORARY ARTIST © 2026</div>
+        <div style="margin-top: 0.6rem; letter-spacing: 0.5px;">Art Has No Boundaries｜艺术无界，步履不止</div>
+    </div>
+</footer>
+
+<!-- 模态框结构 -->
+<div class="modal-overlay" id="detailModal">
+    <div class="modal-container">
+        <span class="modal-close">&times;</span>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+    // 展览详情内容映射 (每个展览对应的详细介绍)
+    const exhDetails = {
+        miami: {
+            title: "无界共生 · 迈阿密当代艺术周特邀项目",
+            content: `<p><strong>展览时间：</strong>2026年4月12日 - 5月20日</p>
+            <p><strong>地点：</strong>迈阿密当代艺术中心（ICA Miami）| 特邀单元</p>
+            <p><strong>策展理念：</strong>「无界共生」呈现王瑀琦最新大型装置与绘画系列，回应全球化语境下文化与身份的流动。作品结合迈阿密独特的拉美与北美多元社群背景，艺术家以帆布、纤维与数字投影交织出“共生景观”。展览期间举办对谈：“行走的美洲——跨洲艺术实践”。</p>
+            <p>核心作品：《珊瑚三角洲》《迁徙光谱》《漫游者日记》首次完整展出，获得Artforum评论关注。</p>`
+        },
+        venice: {
+            title: "威尼斯双年展平行展 · 跨文明漫游",
+            content: `<p><strong>展览时间：</strong>2025年9月 - 11月</p>
+            <p><strong>地点：</strong>威尼斯Palazzo Bembo | 欧洲文化中心</p>
+            <p><strong>内容：</strong>王瑀琦携《时空褶皱》系列参与第60届威尼斯双年展官方平行展，作品以东方丝绸与西方古典石膏基座对话，探讨丝绸之路的当代转译。策展人Chiara Bertini评论：“一种优雅的介入，将威尼斯的历史水域转化为跨文化的冥想空间。”</p>
+            <p>展览收录于双年展文献集，并被意大利《Artribune》评为“必看的十个青年艺术家展位”。</p>`
+        },
+        istanbul: {
+            title: "海峡·回响 | 伊斯坦布尔驻地双个展",
+            content: `<p><strong>时间：</strong>2025年11月 - 2026年1月</p>
+            <p><strong>空间：</strong>Tophane-i Amire Culture Center</p>
+            <p><strong>项目介绍：</strong>王瑀琦受伊斯坦布尔文化艺术基金会邀请驻地三个月，创作聚焦博斯普鲁斯海峡的流动记忆。作品《水纹编年史》使用当地手织地毯技艺与数字投影结合，探讨东西方交汇点的离散与共生。同时举办艺术家工作坊及圆桌“当代艺术中的伊斯兰几何与东方哲思”。</p>`
+        },
+        nyc: {
+            title: "边界游荡者 · SVA校友邀请展",
+            content: `<p><strong>展览时间：</strong>2024年12月5日-12月30日</p>
+            <p><strong>地点：</strong>纽约切尔西·Tiger Strikes Asteroid画廊</p>
+            <p><strong>描述：</strong>由纽约视觉艺术学院策展项目支持，王瑀琦展出早期代表作《漫游者日记》系列及新作《离散之窗》。展览强调“游牧身份与都市边界”，同期举办校友对谈。新锐评论称其“以细腻的触感撬动坚固的文化疆界”。</p>`
+        }
+    };
+
+    // 新闻访谈详情映射
+    const newsDetails = {
+        artnet: {
+            title: "《Artnet》专题报道：跨洲游牧者 — 王瑀琦的共生美学",
+            content: `<p><strong>刊载日期：</strong>2026年2月</p><p>Artnet新闻以长文深度剖析王瑀琦从纽约到伊斯坦布尔再到威尼斯的创作路径。记者J. Miller写道：“王瑀琦的作品不是简单的文化拼贴，而是一种深层的存在主义漫游。她的装置《洲际褶皱》以纺织物和光交互，让观者感受到地缘情感的拉伸。” 文章还提及她的教育背景和未来全球巡展计划。</p><p><a href="#" style="pointer-events:none;">阅读完整文章（预留链接）</a></p>`
+        },
+        award: {
+            title: "Art&Cognition 国际青年艺术家提名奖",
+            content: `<p><strong>年份：</strong>2025</p><p>该奖项由慕尼黑艺术基金会颁发，授予在跨文化语境中展现卓越理念的新锐艺术家。评委会授奖词：“王瑀琦敏锐地捕捉到当代迁徙与共生议题，用富有诗意的视觉语言消解边界的重量。其作品兼具思辨锐度和情感温度。” 她受邀至柏林参与获奖群展及艺术家驻留计划。</p>`
+        },
+        biennale: {
+            title: "作品入选第60届威尼斯双年展官方平行展文献集",
+            content: `<p><strong>亮点：</strong>王瑀琦系列作品《丝路幻象》被编入威尼斯双年展官方文献集《Foreigners Everywhere》，成为其中代表东亚新生代创作的重要案例。文献集由Sternberg Press出版，并在全球艺术书店发行。</p><p>评论认为，她的创作“打破了地域性象征的刻板，提供了一种流动的、共生性的叙事。”</p>`
+        },
+        wallpaper: {
+            title: "《Wallpaper*》中文版「值得关注的十位新锐艺术家」",
+            content: `<p><strong>刊登：</strong>2024年9月刊</p><p>杂志以“无界漫游”为主题，推荐王瑀琦为下一个十年值得关注的全球声音。文中介绍了她的纽约训练背景与跨洲创作模式，并配以装置《边界日记》的静帧。同时预告了未来与时尚品牌的跨界合作可能。</p>`
+        },
+        flux: {
+            title: "纽约FLUX艺术周特邀讲座 “东方视觉·无界路径”",
+            content: `<p><strong>时间：</strong>2024年10月</p><p>王瑀琦作为主讲人参与FLUX艺术周学术单元，分享她从东方美学到全球当代的转化。讲座讨论了“留白的当代性”、“水墨精神在数字媒介中的新生”，吸引众多艺术家及藏家。现场作品导览环节反响热烈。</p>`
+        },
+        collection: {
+            title: "装置作品《洲际褶皱》被迈阿密私人艺术基金会收藏",
+            content: `<p><strong>收藏机构：</strong>迈阿密佩雷斯家族基金会</p><p>《洲际褶皱》是王瑀琦2023年重要大型装置，利用织物与光栅解构地图符号。基金会总监称：“这件作品完美地反映了迈阿密作为美洲十字路口的文化身份，将成为拉丁美洲艺术项目中的核心展品。”</p>`
+        }
+    };
+
+    const modal = document.getElementById('detailModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.querySelector('.modal-close');
+
+    function openModal(title, htmlContent) {
+        modalTitle.innerText = title;
+        modalContent.innerHTML = htmlContent;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // 展览卡片点击
+    document.querySelectorAll('.exh-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const exhKey = card.getAttribute('data-exh');
+            if (exhKey && exhDetails[exhKey]) {
+                const data = exhDetails[exhKey];
+                openModal(data.title, data.content);
+            } else {
+                openModal("展览介绍", `<p>即将更新完整展讯，敬请期待更多跨洲艺术现场。</p>`);
+            }
+        });
+    });
+
+    // 新闻条目点击
+    document.querySelectorAll('.news-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            const newsKey = item.getAttribute('data-news');
+            if (newsKey && newsDetails[newsKey]) {
+                const data = newsDetails[newsKey];
+                openModal(data.title, data.content);
+            } else {
+                openModal("艺术动态", `<p>更多访谈与荣誉即将发布，请持续关注官方动态。</p>`);
+            }
+        });
+    });
+
+    // 关闭模态框
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // 淡入动画滚动监听
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    fadeElements.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.nav-links a, .btn-group a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+        fadeElements.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                el.classList.add('visible');
+                observer.unobserve(el);
+            }
+        });
+    });
+</script>
+</body>
+</html>
